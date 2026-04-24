@@ -1,0 +1,26 @@
+{
+  "name": "Smart IoT Shoe Dashboard",
+  "short_name": "Shoe Monitor",
+  "description": "Real-time ESP32 sensor monitoring: body temperature, heart rate, fall detection, obstacle alerts, and emergency SMS.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030712",
+  "theme_color": "#14b8a6",
+  "categories": ["health", "medical", "utilities"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

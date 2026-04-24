@@ -1,0 +1,85 @@
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/settings" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+        <SegmentViewNode type="page" pagePath="(dashboard...">
+          <SegmentTrieNode>
+          <ClientPageRoot Component={function SettingsPage} serverProvidedParams={{...}}>
+            <SettingsPage params={Promise} searchParams={Promise}>
+              <div className="space-y-6 ...">
+                <PageHeader>
+                <SettingsSection title="Connection..." description="Choose the...">
+                  <section className="panel-surf...">
+                    <div>
+                    <SettingRow icon={<Wifi>} label="Data mode" description="Mock mode ...">
+                      <div className="flex flex-...">
+                        <div>
+                        <div className="lg:min-w-[...">
+                          <div className="flex items...">
+                            <span
++                             className="text-muted-foreground"
+-                             className="font-semibold text-foreground"
+                            >
++                             Mock
+                            <Switch checked={true} onCheckedChange={function onCheckedChange}>
+                              <SwitchRoot data-slot="switch" data-size="default" className="peer group..." checked={true} ...>
+                                <span
++                                 data-checked=""
+-                                 data-checked={null}
+                                  type={undefined}
+                                  onClick={function}
+                                  onMouseDown={function}
+                                  onKeyDown={function}
+                                  onKeyUp={function}
+                                  onPointerDown={function}
+                                  role="switch"
+                                  tabIndex={0}
+                                  id="base-ui-_R_2hiinebbeknflb_"
++                                 aria-checked={true}
+-                                 aria-checked="false"
+                                  aria-readonly={undefined}
+                                  aria-required={undefined}
+                                  aria-labelledby={undefined}
+                                  onFocus={function}
+                                  onBlur={function}
+                                  data-slot="switch"
+                                  data-size="default"
+                                  ref={function}
+                                  className="peer group/switch relative inline-flex shrink-0 items-center rounded-full..."
+-                                 data-unchecked=""
+                                >
+                                  <SwitchThumb data-slot="switch-thumb" className="pointer-ev...">
+                                    <span
++                                     data-checked=""
+-                                     data-checked={null}
+                                      data-slot="switch-thumb"
+                                      ref={null}
+                                      className="pointer-events-none block rounded-full bg-background ring-0 transitio..."
+-                                     data-unchecked=""
+                                    >
+                                ...
+                            <span
++                             className="font-semibold text-foreground"
+-                             className="text-muted-foreground"
+                            >
++                             Live
+                    ...
+                ...
+        ...
+      ...
+ 
+    at _ (chrome-extension://egjidjbpglichdcondbcbdnbeeppgdph/inpage.js:166:26614)
+    at w (chrome-extension://egjidjbpglichdcondbcbdnbeeppgdph/inpage.js:166:26798)
+    at Y (chrome-extension://egjidjbpglichdcondbcbdnbeeppgdph/inpage.js:166:27157) (chrome-extension://egjidjbpglichdcondbcbdnbeeppgdph/inpage.js:166:26614)
+^C^C
